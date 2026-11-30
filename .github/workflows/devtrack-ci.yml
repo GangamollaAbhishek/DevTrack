@@ -55,6 +55,7 @@ jobs:
           mvn -B clean verify
           org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
           -Dsonar.projectKey=GangamollaAbhishek_DevTrack
+          -Dsonar.organization=gangamollaabhishek
 
       - name: Upload Test Reports
         if: always()
