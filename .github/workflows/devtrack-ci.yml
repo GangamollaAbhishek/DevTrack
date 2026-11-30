@@ -77,3 +77,22 @@ jobs:
             backend/target/*.war
           if-no-files-found: warn
           retention-days: 7
+     
+version: 2
+
+updates:
+  - package-ecosystem: "maven"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Kolkata"
+
+    open-pull-requests-limit: 5
+
+    labels:
+      - "dependencies"
+
+    commit-message:
+      prefix: "chore(deps)"
