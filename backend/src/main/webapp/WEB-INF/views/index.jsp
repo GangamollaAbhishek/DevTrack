@@ -37,6 +37,8 @@
                 <c:out value="${statusMessage}" />
             </p>
 
+            <small class="text-secondary d-block mt-3">JSP &amp; JSTL Rendering Verified</small>
+
         </div>
     </div>
 
