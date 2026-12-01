@@ -7,7 +7,7 @@ services:
       - "3306:3306"
     environment:
       MYSQL_DATABASE: devtrack_db
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
     volumes:
       - devtrack_mysql_data:/var/lib/mysql
 
