@@ -10,6 +10,12 @@ Items marked **(Confirm)** need a team decision or a check against the code.
 - Keep custom CSS in `backend/src/main/resources/static/css/devtrack.css`, loaded after Bootstrap. **(Confirm file name.)**
 - Custom classes start with `dt-`. Avoid inline styles, and do not edit Bootstrap files.
 
+## JSP File Naming Convention
+- Use kebab-case for JSP filenames.
+- Use lowercase letters.
+- Separate multiple words with hyphens (-).
+- Examples: `employee-list.jsp`, `user-profile.jsp`, `project-details.jsp`.
+
 ## 2. Colours
 
 | Token | Value | Use |
