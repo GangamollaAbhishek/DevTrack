@@ -2,7 +2,7 @@
 
 ## 1. Naming Conventions
 - **Tables & Columns:** Always use `snake_case` (e.g., `users`, `issues`, `project_id`, `created_at`).
-- **Primary Keys:** Use `id` (`BIGINT AUTO_INCREMENT`).
+- **Primary Keys:** Use `id` (`BIGINT AUTO_INCREMENT`, `Long` in Java) across all teams.
 - **Foreign Keys:** Use `fk_<child_table>_<parent_table>` (e.g., `fk_issue_project`).
 - **Unique Constraints & Indexes:** Use `uk_<table>_<column>` and `idx_<table>_<column>`.
 
@@ -13,7 +13,7 @@
 - **Rules:**
   - Never modify an already-applied migration file; create a new versioned file instead.
   - All migrations must run cleanly on an empty database.
-  - Shared-table changes require review via Pull Request.
+  - Shared tables change only through a PR reviewed and approved by all three leads.
 
 ## 3. One-Command Database Startup
 
