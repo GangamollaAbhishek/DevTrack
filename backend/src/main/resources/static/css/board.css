@@ -1,0 +1,57 @@
+.dt-board {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    align-items: flex-start;
+    padding-bottom: 0.5rem;
+}
+
+.dt-col {
+    flex: 0 0 18rem;
+    max-width: 18rem;
+    background: #f1f3f5;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+}
+
+.dt-col-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    min-height: 3rem;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.dt-card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.4rem;
+    padding: 0.6rem 0.7rem;
+}
+
+.dt-card[draggable="true"] {
+    cursor: grab;
+}
+
+.dt-card.dt-dragging {
+    opacity: 0.45;
+}
+
+.dt-col.dt-over {
+    outline: 2px dashed #0d6efd;
+}
+
+@media (max-width: 768px) {
+    .dt-board {
+        flex-direction: column;
+        overflow-x: visible;
+    }
+
+    .dt-col {
+        flex: 1 1 auto;
+        max-width: none;
+        width: 100%;
+    }
+}
+

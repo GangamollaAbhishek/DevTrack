@@ -149,6 +149,7 @@
     <jsp:include page="/WEB-INF/views/layout/footer.jsp"/>
 
     <script src="<c:url value='/vendor/bootstrap/js/bootstrap.bundle.min.js'/>"></script>
+    <script src="<c:url value='/js/devtrack-api.js'/>"></script>
     <script>
     (function () {
         var api = '<c:url value="/api/v1"/>';
@@ -157,26 +158,8 @@
         var body = document.getElementById('backlog-body');
         var alertBox = document.getElementById('dt-alert');
 
-        function show(type, text) {
-            alertBox.className = 'alert alert-' + type;
-            alertBox.textContent = text;
-        }
-        function headers() {
-            var h = {'Content-Type': 'application/json', 'Accept': 'application/json'};
-            var t = document.querySelector('meta[name=_csrf]');
-            var n = document.querySelector('meta[name=_csrf_header]');
-            if (t && n) { h[n.content] = t.content; }
-            return h;
-        }
-        function call(method, url, payload) {
-            return fetch(url, {method: method, headers: headers(), credentials: 'same-origin',
-                               body: payload ? JSON.stringify(payload) : undefined})
-                .then(function (r) {
-                    return r.json().catch(function () {
-                        return {success: false, error: {message: 'Unexpected response (' + r.status + ')'}};
-                    });
-                });
-        }
+        function show(type, text) { DevTrackApi.showAlert(alertBox, type, text); }
+        function call(method, url, payload) { return DevTrackApi.request(method, url, payload); }
         function renumber() {
             var rows = body.querySelectorAll('tr');
             rows.forEach(function (r, i) { r.querySelector('.dt-pos').textContent = i; });
