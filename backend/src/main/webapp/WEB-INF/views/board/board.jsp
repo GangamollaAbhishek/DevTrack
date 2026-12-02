@@ -27,19 +27,7 @@
 
     <link rel="stylesheet" href="<c:url value='/vendor/bootstrap/css/bootstrap.min.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/layout.css'/>">
-    <style>
-        .dt-board { display: flex; gap: 1rem; overflow-x: auto; align-items: flex-start; padding-bottom: .5rem; }
-        .dt-col { flex: 0 0 18rem; max-width: 18rem; background: #f1f3f5; border-radius: .5rem; padding: .75rem; }
-        .dt-col-cards { list-style: none; margin: 0; padding: 0; min-height: 3rem; display: grid; gap: .5rem; }
-        .dt-card { background: #fff; border: 1px solid #dee2e6; border-radius: .4rem; padding: .6rem .7rem; }
-        .dt-card[draggable="true"] { cursor: grab; }
-        .dt-card.dt-dragging { opacity: .45; }
-        .dt-col.dt-over { outline: 2px dashed #0d6efd; }
-        @media (max-width: 768px) {
-            .dt-board { flex-direction: column; overflow-x: visible; }
-            .dt-col { flex: 1 1 auto; max-width: none; width: 100%; }
-        }
-    </style>
+    <link rel="stylesheet" href="<c:url value='/css/board.css'/>">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
@@ -154,6 +142,7 @@
     <jsp:include page="/WEB-INF/views/layout/footer.jsp"/>
 
     <script src="<c:url value='/vendor/bootstrap/js/bootstrap.bundle.min.js'/>"></script>
+    <script src="<c:url value='/js/devtrack-api.js'/>"></script>
     <script>
     (function () {
         var api = '<c:url value="/api/v1"/>';
@@ -162,14 +151,7 @@
         var alertBox = document.getElementById('dt-alert');
         var dragging = null;
 
-        function show(type, text) { alertBox.className = 'alert alert-' + type; alertBox.textContent = text; }
-        function headers() {
-            var h = {'Content-Type': 'application/json', 'Accept': 'application/json'};
-            var t = document.querySelector('meta[name=_csrf]');
-            var n = document.querySelector('meta[name=_csrf_header]');
-            if (t && n) { h[n.content] = t.content; }
-            return h;
-        }
+        function show(type, text) { DevTrackApi.showAlert(alertBox, type, text); }
         function cardsOf(list) { return Array.prototype.slice.call(list.querySelectorAll(':scope > .dt-card')); }
         function refresh() {
             board.querySelectorAll('.dt-col').forEach(function (col) {
@@ -193,12 +175,10 @@
             if (index >= siblings.length) { list.appendChild(card); } else { list.insertBefore(card, siblings[index]); }
             syncSelect(card, list); refresh();
 
-            fetch(api + '/board/cards/' + card.getAttribute('data-issue-id') + '/move', {
-                method: 'PATCH', headers: headers(), credentials: 'same-origin',
-                body: JSON.stringify({columnId: Number(list.getAttribute('data-column-id')),
-                                      position: index, version: Number(card.getAttribute('data-version'))})
-            }).then(function (r) {
-                return r.json().catch(function () { return {success: false, error: {message: 'Unexpected response (' + r.status + ')'}}; });
+            DevTrackApi.request('PATCH', api + '/board/cards/' + card.getAttribute('data-issue-id') + '/move', {
+                columnId: Number(list.getAttribute('data-column-id')),
+                position: index,
+                version: Number(card.getAttribute('data-version'))
             }).then(function (res) {
                 if (res.success && res.data) {
                     card.setAttribute('data-version', res.data.version);
