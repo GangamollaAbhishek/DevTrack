@@ -1,0 +1,16 @@
+package com.devtrack.project.repository;
+
+import com.devtrack.project.entity.Project;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface ProjectRepository extends JpaRepository<Project, Long> {
+    Optional<Project> findByProjectKey(String projectKey);
+    boolean existsByProjectKey(String projectKey);
+    List<Project> findByLeadUserId(Long leadUserId);
+    List<Project> findByOrganizationId(Long organizationId);
+}
