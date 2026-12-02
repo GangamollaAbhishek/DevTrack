@@ -28,7 +28,7 @@ After every redirect the page also receives the flash attributes `successMessage
 | `/issues/{id}/edit` | GET | `issue/form` | `issueForm` (prefilled), `types`, `priorities`, `users`, `labels`, `editMode` = true |
 | `/issues/{id}/edit` | POST | `issue/form` on error, else `redirect:/issues/{id}` | as GET, on error |
 | `/issues/{id}` | GET | `issue/detail` | `issue` (`IssueDetail`), `comments`, `attachments`, `history`, `subTasks`, `allowedStatuses`, `canEdit`, `canDelete`, `canComment` |
-| `/issues/{id}/status`, `/assignee`, `/priority` | POST | `redirect:/issues/{id}` | none |
+| `/issues/{id}/status`, `/assign`, `/priority` | POST | `redirect:/issues/{id}` | none |
 | `/issues/{id}/comments` | POST | `redirect:/issues/{id}` | none |
 | `/comments/{id}/edit`, `/comments/{id}/delete` | POST | `redirect:/issues/{issueId}` | none |
 | `/issues/{id}/attachments` | POST (multipart) | `redirect:/issues/{id}` | none |
