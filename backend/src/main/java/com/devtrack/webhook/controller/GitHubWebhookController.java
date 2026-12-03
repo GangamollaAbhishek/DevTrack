@@ -1,17 +1,22 @@
-
 package com.devtrack.webhook.controller;
 
 import com.devtrack.common.response.ApiResult;
 import com.devtrack.webhook.service.GitHubWebhookService;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.StringUtils;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
+/**
+ * Receives and verifies GitHub webhook deliveries.
+ */
 @RestController
 @RequestMapping("/api/webhooks")
 public class GitHubWebhookController {
@@ -26,26 +31,12 @@ public class GitHubWebhookController {
             value = "/github",
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
-    public ResponseEntity<ApiResult<?>> receiveGitHubWebhook(
-
+    public ResponseEntity<ApiResult<Map<String, String>>> receiveGitHubWebhook(
             @RequestBody byte[] payload,
-
-            @RequestHeader(
-                    value = "X-Hub-Signature-256",
-                    required = false
-            ) String signature,
-
-            @RequestHeader(
-                    value = "X-GitHub-Event",
-                    required = false
-            ) String event,
-
-            @RequestHeader(
-                    value = "X-GitHub-Delivery",
-                    required = false
-            ) String deliveryId
+            @RequestHeader(value = "X-Hub-Signature-256", required = false) String signature,
+            @RequestHeader(value = "X-GitHub-Event", required = false) String event,
+            @RequestHeader(value = "X-GitHub-Delivery", required = false) String deliveryId
     ) {
-
         if (!webhookService.isConfigured()) {
             return ResponseEntity
                     .status(HttpStatus.SERVICE_UNAVAILABLE)
@@ -64,8 +55,7 @@ public class GitHubWebhookController {
                     ));
         }
 
-        if (!StringUtils.hasText(event)
-                || !StringUtils.hasText(deliveryId)) {
+        if (!StringUtils.hasText(event) || !StringUtils.hasText(deliveryId)) {
             return ResponseEntity
                     .badRequest()
                     .body(ApiResult.fail(
@@ -85,3 +75,4 @@ public class GitHubWebhookController {
         );
     }
 }
+

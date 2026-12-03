@@ -33,13 +33,16 @@ class SecurityConfigTest {
 
     @Test
     void anonymousUser_AccessingProtectedUrl_ShouldRedirectToLogin() throws Exception {
-        mockMvc.perform(get("/"))
+        mockMvc.perform(get("/projects"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/login"));
     }
 
     @Test
-    void anonymousUser_AccessingPublicAuthRoutes_ShouldNotRedirectToLogin() throws Exception {
+    void anonymousUser_AccessingHomeAndPublicAuthRoutes_ShouldNotRedirectToLogin() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk());
+
         mockMvc.perform(get("/login"))
                 .andExpect(status().isNotFound());
 
