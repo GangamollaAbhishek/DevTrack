@@ -59,7 +59,7 @@ mvn spring-boot:run
 7. Open the application in your browser:
 
 ```text
-http://localhost:8081/
+http://localhost:8080/
 ```
 
 ## 6. Mock Profile
@@ -86,7 +86,10 @@ connection, and `Started DevTrackApplication`.
 
 | URL | Page |
 |---|---|
-| http://localhost:8080/projects | Project list (3 stub projects) |
+| http://localhost:8080/projects | Project list with search and paging (3 stub projects) |
+| http://localhost:8080/projects?q=web&status=ACTIVE&size=2 | Search text, status filter and page size are URL parameters |
+| http://localhost:8080/projects/new | Create a project (try key `DT` to see the duplicate-key message) |
+| http://localhost:8080/projects/1/edit | Edit a project (the key is read-only) |
 | http://localhost:8080/projects/1/issues | Issues of one project (project 1 has 9) |
 | http://localhost:8080/issues | All issues (20 stub issues) |
 

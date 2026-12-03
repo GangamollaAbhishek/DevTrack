@@ -3,6 +3,7 @@ package com.devtrack.issue.stub;
 import com.devtrack.issue.api.IssueDto;
 import com.devtrack.issue.api.IssueStatus;
 import com.devtrack.project.stub.StubProjectService;
+import com.devtrack.user.stub.StubUserService;
 import org.junit.jupiter.api.Test;
 
 import java.util.NoSuchElementException;
@@ -14,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class StubIssueServiceTest {
 
-    private final StubIssueService service = new StubIssueService(new StubProjectService());
+    private final StubIssueService service = new StubIssueService(new StubProjectService(new StubUserService()));
 
     @Test
     void returnsTwentyIssuesWithAllFourStatuses() {
