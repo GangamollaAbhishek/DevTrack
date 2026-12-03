@@ -55,12 +55,12 @@ jobs:
           mvn -B -ntp \
             -Dmaven.wagon.http.retryHandler.count=5 \
             clean verify \
-            -Dmaven.test.skip=true \
             org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
             -Dsonar.projectKey=GangamollaAbhishek_DevTrack \
             -Dsonar.organization=gangamollaabhishek \
             -Dsonar.host.url=https://sonarcloud.io \
-            -Dsonar.token="$SONAR_TOKEN"
+            -Dsonar.token="$SONAR_TOKEN" \
+            -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
 
       - name: Upload Test Reports
         if: always()
