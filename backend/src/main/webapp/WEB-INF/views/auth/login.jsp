@@ -9,11 +9,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DevTrack - Login</title>
 
+    <!-- Local Bootstrap CSS -->
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/vendor/bootstrap/css/bootstrap.min.css">
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         * {
@@ -60,7 +58,7 @@
             margin-bottom: 45px;
         }
 
-        .brand-logo i {
+        .brand-icon {
             color: #7048e8;
             margin-right: 8px;
             font-size: 29px;
@@ -111,9 +109,10 @@
             position: relative;
         }
 
-        .laptop i {
+        .laptop-icon {
             color: #d9d0ff;
-            font-size: 50px;
+            font-size: 48px;
+            font-weight: bold;
         }
 
         .laptop::after {
@@ -132,7 +131,7 @@
             bottom: 38px;
             left: 25px;
             color: #6550bc;
-            font-size: 65px;
+            font-size: 55px;
         }
 
         .github-icon {
@@ -147,7 +146,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px;
+            font-size: 12px;
+            font-weight: bold;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
         }
 
@@ -205,6 +205,8 @@
             background: #fff;
             color: #77788e;
             border-right: none;
+            min-width: 42px;
+            justify-content: center;
         }
 
         .form-control {
@@ -300,6 +302,19 @@
             font-size: 13px;
         }
 
+        /* Keyboard accessibility */
+
+        .form-control:focus-visible,
+        .btn-signin:focus-visible,
+        .btn-github:focus-visible,
+        .forgot-link:focus-visible,
+        .signup-link:focus-visible {
+            outline: 3px solid rgba(112, 72, 232, 0.45);
+            outline-offset: 3px;
+        }
+
+        /* Responsive design */
+
         @media (max-width: 768px) {
             body {
                 padding: 15px;
@@ -345,7 +360,7 @@
     <div class="brand-panel">
 
         <div class="brand-logo">
-            <i class="fa-solid fa-code"></i>DevTrack
+            <span class="brand-icon">&lt;/&gt;</span>DevTrack
         </div>
 
         <h1 class="brand-heading">
@@ -360,21 +375,19 @@
         <div class="illustration">
 
             <div class="floating-card">
-                <i class="fa-solid fa-list-check"></i>
-                <i class="fa-solid fa-check ms-2"></i>
-                <i class="fa-solid fa-check ms-2"></i>
+                &#9745; &nbsp; &#10003; &nbsp; &#10003;
             </div>
 
             <div class="plant">
-                <i class="fa-solid fa-seedling"></i>
+                &#127793;
             </div>
 
             <div class="laptop">
-                <i class="fa-solid fa-code"></i>
+                <span class="laptop-icon">&lt;/&gt;</span>
             </div>
 
             <div class="github-icon">
-                <i class="fa-brands fa-github"></i>
+                GitHub
             </div>
 
         </div>
@@ -393,21 +406,22 @@
 
             <!-- Session Expired -->
             <c:if test="${sessionExpired}">
-                <div class="alert alert-warning">
+                <div class="alert alert-warning" role="alert">
                     Your session has expired. Please login again.
                 </div>
             </c:if>
 
             <!-- Account Locked -->
             <c:if test="${accountLocked}">
-                <div class="alert alert-danger">
-                    Your account is locked. Please contact the administrator.
+                <div class="alert alert-danger" role="alert">
+                    Your account is locked.
+                    Please contact the administrator.
                 </div>
             </c:if>
 
             <!-- Error Message -->
             <c:if test="${not empty errorMessage}">
-                <div class="alert alert-danger">
+                <div class="alert alert-danger" role="alert">
                     <c:out value="${errorMessage}" />
                 </div>
             </c:if>
@@ -429,8 +443,8 @@
                 </label>
 
                 <div class="input-group">
-                    <span class="input-group-text">
-                        <i class="fa-regular fa-envelope"></i>
+                    <span class="input-group-text" aria-hidden="true">
+                        &#9993;
                     </span>
 
                     <input type="email"
@@ -448,8 +462,8 @@
                 </label>
 
                 <div class="input-group">
-                    <span class="input-group-text">
-                        <i class="fa-solid fa-lock"></i>
+                    <span class="input-group-text" aria-hidden="true">
+                        &#128274;
                     </span>
 
                     <input type="password"
@@ -486,7 +500,6 @@
 
             <!-- GitHub Button -->
             <button type="button" class="btn btn-github">
-                <i class="fa-brands fa-github me-2"></i>
                 Continue with GitHub
             </button>
 
