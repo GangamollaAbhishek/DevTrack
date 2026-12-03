@@ -25,6 +25,8 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -48,7 +50,116 @@ class ProjectServiceImplTest {
         owner.setFullName("Yedu");
         owner.setEmail("yedu@devtrack.io");
     }
+@Test
+    void create_shouldThrowBadRequest_whenRequestOrFieldsInvalid() {
+        assertThrows(BadRequestException.class, () -> projectService.create(null));
 
+        assertThrows(BadRequestException.class, () ->
+                projectService.create(new CreateProjectRequest(null, "Name", "Desc", 10L, 1L)));
+
+        assertThrows(BadRequestException.class, () ->
+                projectService.create(new CreateProjectRequest("KEY_EXCEEDING_16_CHARS", "Name", "Desc", 10L, 1L)));
+
+        assertThrows(BadRequestException.class, () ->
+                projectService.create(new CreateProjectRequest("DT", null, "Desc", 10L, 1L)));
+
+        assertThrows(BadRequestException.class, () ->
+                projectService.create(new CreateProjectRequest("DT", "   ", "Desc", 10L, 1L)));
+
+        String longName = "A".repeat(121);
+        assertThrows(BadRequestException.class, () ->
+                projectService.create(new CreateProjectRequest("DT", longName, "Desc", 10L, 1L)));
+
+        assertThrows(BadRequestException.class, () ->
+                projectService.create(new CreateProjectRequest("DT", "Valid Name", "Desc", null, 1L)));
+    }
+
+    @Test
+    void update_shouldCoverOwnerUpdateNoOpAndNotFoundBranches() {
+        // Null request
+        assertThrows(BadRequestException.class, () -> projectService.update(1L, null));
+
+        // Project not found
+        when(projectRepository.findById(99L)).thenReturn(Optional.empty());
+        assertThrows(ResourceNotFoundException.class, () ->
+                projectService.update(99L, new UpdateProjectRequest("NEW", "Name", "Desc", 10L)));
+
+        // Owner not found
+        Project existing = Project.builder()
+                .id(1L)
+                .projectKey("DT")
+                .name("DevTrack")
+                .description("Desc")
+                .status(ProjectStatus.ACTIVE)
+                .leadUser(owner)
+                .build();
+        when(projectRepository.findById(1L)).thenReturn(Optional.of(existing));
+        when(userRepository.findById(404L)).thenReturn(Optional.empty());
+        assertThrows(ResourceNotFoundException.class, () ->
+                projectService.update(1L, new UpdateProjectRequest(null, null, null, 404L)));
+
+        // Valid owner change
+        User newOwner = new User();
+        newOwner.setId(20L);
+        when(userRepository.findById(20L)).thenReturn(Optional.of(newOwner));
+        when(projectRepository.save(any(Project.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        ProjectDto updatedOwner = projectService.update(1L, new UpdateProjectRequest(null, null, null, 20L));
+        assertEquals(20L, updatedOwner.ownerId());
+
+        // No-op update with all null fields (covers false branches of every if-block)
+        ProjectDto unchanged = projectService.update(1L, new UpdateProjectRequest(null, null, null, null));
+        assertEquals("DT", unchanged.key());
+        assertEquals("DevTrack", unchanged.name());
+    }
+
+    @Test
+    void archive_shouldHandleMissingAndAlreadyArchivedProjects() {
+        when(projectRepository.findById(99L)).thenReturn(Optional.empty());
+        assertThrows(ResourceNotFoundException.class, () -> projectService.archive(99L));
+
+        Project alreadyArchived = Project.builder()
+                .id(4L)
+                .projectKey("ARC")
+                .name("Archived")
+                .status(ProjectStatus.ARCHIVED)
+                .leadUser(owner)
+                .build();
+        when(projectRepository.findById(4L)).thenReturn(Optional.of(alreadyArchived));
+
+        ProjectDto result = projectService.archive(4L);
+        assertEquals(ProjectStatus.ARCHIVED, result.status());
+        verify(projectRepository, never()).save(alreadyArchived);
+    }
+
+    @Test
+    void findByIdFindByKeyFindAllAndUnpagedSearch_shouldCoverRemainingPaths() {
+        assertTrue(projectService.findById(null).isEmpty());
+        assertTrue(projectService.findByKey(null).isEmpty());
+        assertTrue(projectService.findByKey("   ").isEmpty());
+
+        Project withoutLeadOrStatus = Project.builder()
+                .id(7L)
+                .projectKey("SOLO")
+                .name("Solo Project")
+                .status(null)
+                .leadUser(null)
+                .build();
+
+        when(projectRepository.findAll()).thenReturn(List.of(withoutLeadOrStatus));
+        List<ProjectDto> all = projectService.findAll();
+        assertEquals(1, all.size());
+        assertNull(all.get(0).ownerId());
+        assertEquals(ProjectStatus.ACTIVE, all.get(0).status());
+
+        when(projectRepository.search(isNull(), isNull(), eq(Pageable.unpaged())))
+                .thenReturn(new PageImpl<>(List.of(withoutLeadOrStatus)));
+        List<ProjectDto> unpaged = projectService.search(null);
+        assertEquals(1, unpaged.size());
+
+        Page<ProjectDto> pagedWithNullPageable = projectService.search(new ProjectSearchCriteria(null, null), null);
+        assertEquals(1, pagedWithNullPageable.getTotalElements());
+    }
     @Test
     void create_shouldNormalizeKeyAndSaveActiveProject() {
         CreateProjectRequest request = new CreateProjectRequest(" dt ", "DevTrack Core", "Main app", 10L, 1L);
