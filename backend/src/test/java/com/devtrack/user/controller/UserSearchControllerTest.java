@@ -5,6 +5,7 @@ import com.devtrack.user.api.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -29,6 +30,7 @@ class UserSearchControllerTest {
     private UserService userService;
 
     @Test
+    @WithMockUser
     void searchUsers_WithQuery_ShouldReturnMatchingUsersInApiResult() throws Exception {
         UserDto asha = new UserDto(1L, "Asha Rao", "asha@devtrack.test", UserDto.ADMIN, true);
         when(userService.search("asha")).thenReturn(List.of(asha));
@@ -45,6 +47,7 @@ class UserSearchControllerTest {
     }
 
     @Test
+    @WithMockUser
     void searchUsers_WithoutQuery_ShouldDefaultToEmptyString() throws Exception {
         when(userService.search("")).thenReturn(List.of());
 
