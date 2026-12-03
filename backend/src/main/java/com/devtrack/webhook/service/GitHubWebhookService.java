@@ -57,11 +57,10 @@ public class GitHubWebhookService {
     }
 
     public void processEvent(String event, String deliveryId, int payloadSize) {
-        // Avoid logging raw HTTP header values or payload/secret to prevent log injection.
-        boolean hasMetadata = event != null && !event.isBlank()
-                && deliveryId != null && !deliveryId.isBlank();
-        log.info("Verified GitHub webhook received: hasMetadata={}, payloadBytes={}",
-                hasMetadata, payloadSize);
+        // Log only a static confirmation so no request-derived values reach the logger.
+        if (event != null && deliveryId != null && payloadSize >= 0) {
+            log.info("Verified GitHub webhook received successfully.");
+        }
     }
 }
 

@@ -1,3 +1,4 @@
+
 package com.devtrack.webhook.controller;
 
 import com.devtrack.common.config.SecurityConfig;
@@ -23,9 +24,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * MVC tests for {@link GitHubWebhookController}.
- */
 @WebMvcTest(GitHubWebhookController.class)
 @Import(SecurityConfig.class)
 class GitHubWebhookControllerTest {
@@ -37,7 +35,9 @@ class GitHubWebhookControllerTest {
     private GitHubWebhookService webhookService;
 
     @Test
-    void receiveGitHubWebhook_WhenNotConfigured_ShouldReturnServiceUnavailable() throws Exception {
+    void receiveGitHubWebhook_WhenNotConfigured_ShouldReturnServiceUnavailable()
+            throws Exception {
+
         when(webhookService.isConfigured()).thenReturn(false);
 
         mockMvc.perform(post("/api/webhooks/github").with(csrf())
@@ -51,8 +51,11 @@ class GitHubWebhookControllerTest {
     }
 
     @Test
-    void receiveGitHubWebhook_WhenSignatureInvalid_ShouldReturnUnauthorized() throws Exception {
+    void receiveGitHubWebhook_WhenSignatureInvalid_ShouldReturnUnauthorized()
+            throws Exception {
+
         byte[] payload = "{\"zen\":\"keep it simple\"}".getBytes(StandardCharsets.UTF_8);
+
         when(webhookService.isConfigured()).thenReturn(true);
         when(webhookService.verifySignature(payload, "sha256=bad")).thenReturn(false);
 
@@ -68,8 +71,11 @@ class GitHubWebhookControllerTest {
     }
 
     @Test
-    void receiveGitHubWebhook_WhenHeadersMissing_ShouldReturnBadRequest() throws Exception {
+    void receiveGitHubWebhook_WhenHeadersMissing_ShouldReturnBadRequest()
+            throws Exception {
+
         byte[] payload = "{\"zen\":\"keep it simple\"}".getBytes(StandardCharsets.UTF_8);
+
         when(webhookService.isConfigured()).thenReturn(true);
         when(webhookService.verifySignature(payload, "sha256=valid")).thenReturn(true);
 
@@ -89,11 +95,16 @@ class GitHubWebhookControllerTest {
                         .content(payload))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.code").value("INVALID_HEADERS"));
+
+        verify(webhookService, never()).processEvent(any(), any(), anyInt());
     }
 
     @Test
-    void receiveGitHubWebhook_WhenValid_ShouldProcessEventAndReturnOk() throws Exception {
+    void receiveGitHubWebhook_WhenValid_ShouldProcessEventAndReturnOk()
+            throws Exception {
+
         byte[] payload = "{\"zen\":\"keep it simple\"}".getBytes(StandardCharsets.UTF_8);
+
         when(webhookService.isConfigured()).thenReturn(true);
         when(webhookService.verifySignature(payload, "sha256=valid")).thenReturn(true);
 
@@ -105,11 +116,11 @@ class GitHubWebhookControllerTest {
                         .content(payload))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true))
-                .andExpect(jsonPath("$.data.message").value("GitHub webhook received successfully"))
+                .andExpect(jsonPath("$.data.message")
+                        .value("GitHub webhook received successfully"))
                 .andExpect(jsonPath("$.data.event").value("ping"))
                 .andExpect(jsonPath("$.data.deliveryId").value("del-123"));
 
         verify(webhookService).processEvent(eq("ping"), eq("del-123"), eq(payload.length));
     }
 }
-
