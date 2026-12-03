@@ -6,6 +6,7 @@ import com.devtrack.sprint.api.SprintFormDto;
 import com.devtrack.sprint.api.SprintService;
 import com.devtrack.sprint.api.SprintStatus;
 import com.devtrack.sprint.api.SprintSummaryDto;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -20,6 +21,7 @@ import java.util.concurrent.atomic.AtomicLong;
  * Sample-data implementation of {@link SprintService}.
  */
 @Service
+@Profile("!mock")
 public class SprintServiceImpl implements SprintService {
 
     private final Map<Long, SprintDto> sprints = new ConcurrentHashMap<>();

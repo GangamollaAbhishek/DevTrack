@@ -5,6 +5,7 @@ import com.devtrack.issue.api.IssueStatus;
 import com.devtrack.sprint.api.BacklogItemDto;
 import com.devtrack.sprint.api.BacklogOrderRequest;
 import com.devtrack.sprint.api.BacklogService;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -17,6 +18,7 @@ import java.util.concurrent.atomic.AtomicLong;
  * Sample-data implementation of {@link BacklogService}.
  */
 @Service
+@Profile("!mock")
 public class BacklogServiceImpl implements BacklogService {
 
     private final Map<Long, BacklogItemDto> items = new ConcurrentHashMap<>();

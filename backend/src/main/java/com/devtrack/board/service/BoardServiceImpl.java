@@ -7,6 +7,7 @@ import com.devtrack.board.api.BoardService;
 import com.devtrack.board.api.MoveCardRequest;
 import com.devtrack.common.exception.ConflictException;
 import com.devtrack.common.exception.ResourceNotFoundException;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -18,6 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Sample-data implementation of {@link BoardService}.
  */
 @Service
+@Profile("!mock")
 public class BoardServiceImpl implements BoardService {
 
     private final Map<Long, BoardCardDto> cards = new ConcurrentHashMap<>();
