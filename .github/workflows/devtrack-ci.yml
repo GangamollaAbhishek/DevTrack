@@ -25,7 +25,7 @@ jobs:
   build:
     name: Build, Test and Analyze
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Checkout Repository
@@ -51,12 +51,16 @@ jobs:
         working-directory: backend
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: >
-          mvn -B clean verify
-          -Dmaven.test.skip=true
-          org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
-          -Dsonar.projectKey=GangamollaAbhishek_DevTrack
-          -Dsonar.organization=gangamollaabhishek
+        run: |
+          mvn -B -ntp \
+            -Dmaven.wagon.http.retryHandler.count=5 \
+            clean verify \
+            -Dmaven.test.skip=true \
+            org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            -Dsonar.projectKey=GangamollaAbhishek_DevTrack \
+            -Dsonar.organization=gangamollaabhishek \
+            -Dsonar.host.url=https://sonarcloud.io \
+            -Dsonar.token="$SONAR_TOKEN"
 
       - name: Upload Test Reports
         if: always()
