@@ -4,6 +4,8 @@
   Sprint list page. View name: sprint/list.   Route: GET /projects/{pid}/sprints
   Model: project (ProjectDto), sprints (List<SprintDto>), canManage (boolean).
   Status badges: PLANNED = Planned, ACTIVE = Active, COMPLETED = Completed.
+  Follows docs/ui-rules.md: container-fluid py-4 px-3 px-md-4, dt-btn-primary for the main
+  action, btn-outline-secondary for the others, dt-muted for secondary text, no inline styles.
   Records are read with method calls, for example ${s.name()}.
 --%>
 <c:set var="pageTitle" value="Sprints" scope="request"/>
@@ -16,6 +18,7 @@
 
     <link rel="stylesheet" href="<c:url value='/vendor/bootstrap/css/bootstrap.min.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/layout.css'/>">
+    <link rel="stylesheet" href="<c:url value='/css/devtrack.css'/>">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
@@ -27,21 +30,23 @@
         <main class="app-content">
             <jsp:include page="/WEB-INF/views/layout/flash.jsp"/>
 
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
+            <div class="container-fluid py-4 px-3 px-md-4">
+
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item"><a href="<c:url value='/projects'/>">Projects</a></li>
                     <li class="breadcrumb-item"><c:out value="${project.key()}"/></li>
                     <li class="breadcrumb-item active" aria-current="page">Sprints</li>
                 </ol>
             </nav>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <h1 class="h3 mb-0"><c:out value="${project.name()}"/> sprints</h1>
-                <div class="d-flex gap-2">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <h1 class="h3 mb-0" id="sprint-list-title"><c:out value="${project.name()}"/> sprints</h1>
+                <div class="d-flex flex-wrap gap-2">
                     <a class="btn btn-outline-secondary btn-sm"
                        href="<c:url value='/projects/${project.id()}/backlog'/>">Backlog</a>
                     <c:if test="${canManage}">
-                        <a class="btn btn-primary btn-sm" id="sprint-new-button"
+                        <a class="btn btn-sm dt-btn-primary" id="sprint-list-new-button"
                            href="<c:url value='/projects/${project.id()}/sprints/new'/>">New sprint</a>
                     </c:if>
                 </div>
@@ -49,11 +54,12 @@
 
             <c:choose>
                 <c:when test="${empty sprints}">
-                    <div class="alert alert-info" role="status">No sprints yet. Create the first one.</div>
+                    <div class="alert alert-info mb-4" role="status" id="sprint-list-empty">No sprints yet. Create the first one.</div>
                 </c:when>
                 <c:otherwise>
                     <div class="table-responsive">
                         <table class="table table-hover align-middle bg-white" id="sprint-list-table">
+                            <caption class="visually-hidden">Sprints of this project</caption>
                             <thead class="table-light">
                                 <tr>
                                     <th scope="col">Name</th>
@@ -68,7 +74,7 @@
                                 <c:forEach var="s" items="${sprints}">
                                     <tr data-dt-sprint-id="${s.id()}">
                                         <td class="fw-semibold"><c:out value="${s.name()}"/></td>
-                                        <td class="text-muted"><c:out value="${s.goal()}"/></td>
+                                        <td class="dt-muted"><c:out value="${s.goal()}"/></td>
                                         <td><c:out value="${s.startDate()}"/></td>
                                         <td><c:out value="${s.endDate()}"/></td>
                                         <td>
@@ -86,21 +92,21 @@
                                             </c:choose>
                                         </td>
                                         <td>
-                                            <div class="d-flex flex-wrap gap-1">
+                                            <div class="d-flex flex-wrap gap-2">
                                                 <c:if test="${canManage and s.status() != 'COMPLETED'}">
-                                                    <a class="btn btn-sm btn-outline-primary"
+                                                    <a class="btn btn-sm btn-outline-secondary"
                                                        href="<c:url value='/sprints/${s.id()}/edit'/>">Edit</a>
                                                 </c:if>
                                                 <c:if test="${canManage and s.status() == 'PLANNED'}">
-                                                    <form method="post" action="<c:url value='/sprints/${s.id()}/start'/>">
+                                                    <form method="post" action="<c:url value='/sprints/${s.id()}/start'/>" data-dt-sprint-action="start">
                                                         <c:if test="${not empty _csrf}">
                                                             <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                                                         </c:if>
-                                                        <button type="submit" class="btn btn-sm btn-outline-success">Start</button>
+                                                        <button type="submit" class="btn btn-sm dt-btn-primary">Start</button>
                                                     </form>
                                                 </c:if>
                                                 <c:if test="${canManage and s.status() == 'ACTIVE'}">
-                                                    <form method="post" action="<c:url value='/sprints/${s.id()}/complete'/>">
+                                                    <form method="post" action="<c:url value='/sprints/${s.id()}/complete'/>" data-dt-sprint-action="complete">
                                                         <c:if test="${not empty _csrf}">
                                                             <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                                                         </c:if>
@@ -116,6 +122,7 @@
                     </div>
                 </c:otherwise>
             </c:choose>
+            </div>
         </main>
     </div>
 

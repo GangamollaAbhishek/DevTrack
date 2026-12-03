@@ -24,6 +24,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * Page controller for the sprint list and the sprint create/edit form.
@@ -75,19 +77,8 @@ public class SprintPageController {
                          BindingResult result,
                          Model model,
                          RedirectAttributes redirectAttributes) {
-        ProjectDto project = findProject(projectId);
-        checkDates(form, result);
-        if (!result.hasErrors()) {
-            try {
-                SprintDto created = sprintService.create(projectId, form);
-                redirectAttributes.addFlashAttribute("successMessage",
-                        "Sprint \"" + created.name() + "\" was created.");
-                return "redirect:/projects/" + projectId + "/sprints";
-            } catch (ConflictException | BadRequestException ex) {
-                result.reject("sprint.rejected", ex.getMessage());
-            }
-        }
-        return backToForm(project, false, result, model);
+        return save(findProject(projectId), form, result, model, redirectAttributes, null,
+                () -> sprintService.create(projectId, form), "created");
     }
 
     @GetMapping("/sprints/{id}/edit")
@@ -107,47 +98,62 @@ public class SprintPageController {
                          BindingResult result,
                          Model model,
                          RedirectAttributes redirectAttributes) {
-        SprintDto sprint = findSprint(sprintId);
-        ProjectDto project = findProject(sprint.projectId());
-        checkDates(form, result);
-        if (!result.hasErrors()) {
-            try {
-                SprintDto updated = sprintService.update(sprintId, form);
-                redirectAttributes.addFlashAttribute("successMessage",
-                        "Sprint \"" + updated.name() + "\" was updated.");
-                return "redirect:/projects/" + sprint.projectId() + "/sprints";
-            } catch (ConflictException | BadRequestException ex) {
-                result.reject("sprint.rejected", ex.getMessage());
-            }
-        }
-        model.addAttribute("sprintId", sprintId);
-        return backToForm(project, true, result, model);
+        ProjectDto project = findProject(findSprint(sprintId).projectId());
+        return save(project, form, result, model, redirectAttributes, sprintId,
+                () -> sprintService.update(sprintId, form), "updated");
     }
 
     @PostMapping("/sprints/{id}/start")
     public String start(@PathVariable("id") Long sprintId, RedirectAttributes redirectAttributes) {
-        SprintDto sprint = findSprint(sprintId);
-        try {
-            sprintService.start(sprintId);
-            redirectAttributes.addFlashAttribute("successMessage",
-                    "Sprint \"" + sprint.name() + "\" is now active.");
-        } catch (ConflictException | BadRequestException ex) {
-            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
-        }
-        return "redirect:/projects/" + sprint.projectId() + "/sprints";
+        return changeStatus(sprintId, redirectAttributes, sprintService::start, "is now active");
     }
 
     @PostMapping("/sprints/{id}/complete")
     public String complete(@PathVariable("id") Long sprintId, RedirectAttributes redirectAttributes) {
+        return changeStatus(sprintId, redirectAttributes, sprintService::complete, "was completed");
+    }
+
+    /**
+     * Shared by create and update: checks the dates, calls the service, then either
+     * redirects with a flash message or puts the form back on screen with its errors.
+     * {@code sprintId} is null when creating.
+     */
+    private String save(ProjectDto project, SprintFormDto form, BindingResult result, Model model,
+                        RedirectAttributes redirectAttributes, Long sprintId,
+                        Supplier<SprintDto> action, String doneWord) {
+        checkDates(form, result);
+        if (!result.hasErrors()) {
+            try {
+                SprintDto saved = action.get();
+                redirectAttributes.addFlashAttribute("successMessage",
+                        "Sprint \"" + saved.name() + "\" was " + doneWord + ".");
+                return redirectToList(project.id());
+            } catch (ConflictException | BadRequestException ex) {
+                result.reject("sprint.rejected", ex.getMessage());
+            }
+        }
+        if (sprintId != null) {
+            model.addAttribute("sprintId", sprintId);
+        }
+        return backToForm(project, sprintId != null, result, model);
+    }
+
+    /** Shared by start and complete. */
+    private String changeStatus(Long sprintId, RedirectAttributes redirectAttributes,
+                                Function<Long, SprintDto> action, String doneText) {
         SprintDto sprint = findSprint(sprintId);
         try {
-            sprintService.complete(sprintId);
+            action.apply(sprintId);
             redirectAttributes.addFlashAttribute("successMessage",
-                    "Sprint \"" + sprint.name() + "\" was completed.");
+                    "Sprint \"" + sprint.name() + "\" " + doneText + ".");
         } catch (ConflictException | BadRequestException ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }
-        return "redirect:/projects/" + sprint.projectId() + "/sprints";
+        return redirectToList(sprint.projectId());
+    }
+
+    private String redirectToList(Long projectId) {
+        return "redirect:/projects/" + projectId + "/sprints";
     }
 
     /** Rule: the end date must be after the start date. Only checked when both dates were given. */
