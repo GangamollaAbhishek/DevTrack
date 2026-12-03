@@ -107,7 +107,7 @@ class GlobalExceptionHandlerTest {
         assertEquals(HttpStatus.NOT_FOUND, apiRes.getStatusCode());
 
         ModelAndView pageRes = (ModelAndView) handler.handleNotFound(
-                new NoResourceFoundException(HttpMethod.GET, "/missing"), pageRequest("/missing"), response);
+                new NoResourceFoundException(HttpMethod.GET, "/missing", "/missing"), pageRequest("/missing"), response);
         assertEquals("error/404", pageRes.getViewName());
     }
 
