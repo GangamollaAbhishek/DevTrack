@@ -18,6 +18,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -39,7 +40,7 @@ class GitHubWebhookControllerTest {
     void receiveGitHubWebhook_WhenNotConfigured_ShouldReturnServiceUnavailable() throws Exception {
         when(webhookService.isConfigured()).thenReturn(false);
 
-        mockMvc.perform(post("/api/webhooks/github")
+        mockMvc.perform(post("/api/webhooks/github").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
                 .andExpect(status().isServiceUnavailable())
@@ -55,7 +56,7 @@ class GitHubWebhookControllerTest {
         when(webhookService.isConfigured()).thenReturn(true);
         when(webhookService.verifySignature(payload, "sha256=bad")).thenReturn(false);
 
-        mockMvc.perform(post("/api/webhooks/github")
+        mockMvc.perform(post("/api/webhooks/github").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .header("X-Hub-Signature-256", "sha256=bad")
                         .content(payload))
@@ -72,7 +73,7 @@ class GitHubWebhookControllerTest {
         when(webhookService.isConfigured()).thenReturn(true);
         when(webhookService.verifySignature(payload, "sha256=valid")).thenReturn(true);
 
-        mockMvc.perform(post("/api/webhooks/github")
+        mockMvc.perform(post("/api/webhooks/github").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .header("X-Hub-Signature-256", "sha256=valid")
                         .header("X-GitHub-Event", "ping")
@@ -81,7 +82,7 @@ class GitHubWebhookControllerTest {
                 .andExpect(jsonPath("$.success").value(false))
                 .andExpect(jsonPath("$.error.code").value("INVALID_HEADERS"));
 
-        mockMvc.perform(post("/api/webhooks/github")
+        mockMvc.perform(post("/api/webhooks/github").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .header("X-Hub-Signature-256", "sha256=valid")
                         .header("X-GitHub-Delivery", "del-1")
@@ -96,7 +97,7 @@ class GitHubWebhookControllerTest {
         when(webhookService.isConfigured()).thenReturn(true);
         when(webhookService.verifySignature(payload, "sha256=valid")).thenReturn(true);
 
-        mockMvc.perform(post("/api/webhooks/github")
+        mockMvc.perform(post("/api/webhooks/github").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .header("X-Hub-Signature-256", "sha256=valid")
                         .header("X-GitHub-Event", "ping")

@@ -57,17 +57,11 @@ public class GitHubWebhookService {
     }
 
     public void processEvent(String event, String deliveryId, int payloadSize) {
-        // Sanitize header values to prevent log injection; never log payload or secret.
-        log.info(
-                "Verified GitHub webhook received: event={}, deliveryId={}, payloadBytes={}",
-                sanitizeForLog(event),
-                sanitizeForLog(deliveryId),
-                payloadSize
-        );
-    }
-
-    private String sanitizeForLog(String value) {
-        return value == null ? "" : value.replaceAll("[\\r\\n]", "_");
+        // Avoid logging raw HTTP header values or payload/secret to prevent log injection.
+        boolean hasMetadata = event != null && !event.isBlank()
+                && deliveryId != null && !deliveryId.isBlank();
+        log.info("Verified GitHub webhook received: hasMetadata={}, payloadBytes={}",
+                hasMetadata, payloadSize);
     }
 }
 

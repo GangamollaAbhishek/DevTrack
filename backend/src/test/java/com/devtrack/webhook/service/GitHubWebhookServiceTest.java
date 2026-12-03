@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HexFormat;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 /**
  * Unit tests for {@link GitHubWebhookService}.
@@ -49,8 +50,9 @@ class GitHubWebhookServiceTest {
     void processEvent_ShouldHandleNormalAndControlCharacterHeaders() {
         GitHubWebhookService service = new GitHubWebhookService(SECRET);
 
-        service.processEvent("push", "delivery-123", 42);
-        service.processEvent("push\r\ninjected", null, 0);
+        assertDoesNotThrow(() -> service.processEvent("push", "delivery-123", 42));
+        assertDoesNotThrow(() -> service.processEvent("push\r\ninjected", null, 0));
+        assertDoesNotThrow(() -> service.processEvent(null, "delivery-456", 10));
     }
 
     private String sign(byte[] payload, String secret) throws Exception {
