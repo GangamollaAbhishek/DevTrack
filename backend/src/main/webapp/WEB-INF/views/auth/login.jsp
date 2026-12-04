@@ -26,13 +26,15 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 25px;
+            padding: 15px;
         }
+
+        /* Main Login Container */
 
         .login-container {
             width: 100%;
-            max-width: 1100px;
-            min-height: 620px;
+            max-width: 1050px;
+            min-height: 560px;
             display: flex;
             background: #fff;
             border-radius: 18px;
@@ -40,11 +42,11 @@
             box-shadow: 0 12px 40px rgba(40, 30, 90, 0.12);
         }
 
-        /* Left branding panel */
+        /* Left Branding Panel */
 
         .brand-panel {
             width: 50%;
-            padding: 55px 45px;
+            padding: 35px 35px;
             background: linear-gradient(145deg, #f5f2ff, #e9e4ff);
             display: flex;
             flex-direction: column;
@@ -55,7 +57,7 @@
             font-size: 25px;
             font-weight: 800;
             color: #171a43;
-            margin-bottom: 45px;
+            margin-bottom: 28px;
         }
 
         .brand-icon {
@@ -65,11 +67,11 @@
         }
 
         .brand-heading {
-            font-size: 30px;
+            font-size: 29px;
             font-weight: 800;
             color: #171a43;
-            line-height: 1.4;
-            margin-bottom: 12px;
+            line-height: 1.3;
+            margin-bottom: 10px;
         }
 
         .brand-heading span {
@@ -78,16 +80,17 @@
 
         .brand-description {
             color: #62647e;
-            font-size: 15px;
+            font-size: 14px;
             line-height: 1.6;
             max-width: 340px;
+            margin-bottom: 0;
         }
 
         /* Illustration */
 
         .illustration {
-            height: 245px;
-            margin-top: 25px;
+            height: 210px;
+            margin-top: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -97,8 +100,8 @@
         }
 
         .laptop {
-            width: 235px;
-            height: 145px;
+            width: 220px;
+            height: 140px;
             background: #35266f;
             border: 7px solid #51408f;
             border-radius: 12px;
@@ -111,7 +114,7 @@
 
         .laptop-icon {
             color: #d9d0ff;
-            font-size: 48px;
+            font-size: 45px;
             font-weight: bold;
         }
 
@@ -120,7 +123,7 @@
             position: absolute;
             bottom: -19px;
             left: -18px;
-            width: 255px;
+            width: 240px;
             height: 12px;
             background: #8b7ac7;
             border-radius: 4px 4px 12px 12px;
@@ -128,16 +131,16 @@
 
         .plant {
             position: absolute;
-            bottom: 38px;
-            left: 25px;
+            bottom: 30px;
+            left: 20px;
             color: #6550bc;
-            font-size: 55px;
+            font-size: 50px;
         }
 
         .github-icon {
             position: absolute;
-            right: 25px;
-            top: 75px;
+            right: 20px;
+            top: 65px;
             background: white;
             color: #171a43;
             width: 55px;
@@ -153,20 +156,20 @@
 
         .floating-card {
             position: absolute;
-            top: 12px;
-            left: 85px;
+            top: 10px;
+            left: 75px;
             background: white;
             color: #7048e8;
-            padding: 13px 17px;
+            padding: 11px 15px;
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(70, 50, 120, 0.12);
         }
 
-        /* Right login panel */
+        /* Right Login Panel */
 
         .form-panel {
             width: 50%;
-            padding: 45px;
+            padding: 25px 30px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -188,17 +191,18 @@
         .login-subtitle {
             color: #77788e;
             font-size: 14px;
-            margin-bottom: 28px;
+            margin-bottom: 20px;
         }
 
         .form-label {
             font-weight: 600;
             font-size: 13px;
             color: #353650;
+            margin-bottom: 6px;
         }
 
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 14px;
         }
 
         .input-group-text {
@@ -211,7 +215,7 @@
 
         .form-control {
             border-left: none;
-            padding: 12px;
+            padding: 10px;
             font-size: 13px;
         }
 
@@ -229,7 +233,11 @@
             justify-content: space-between;
             align-items: center;
             font-size: 12px;
-            margin-bottom: 23px;
+            margin-bottom: 17px;
+        }
+
+        .form-options label {
+            margin-bottom: 0;
         }
 
         .forgot-link,
@@ -244,9 +252,11 @@
             text-decoration: underline;
         }
 
+        /* Sign In Button */
+
         .btn-signin {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             border: none;
             border-radius: 6px;
             color: white;
@@ -260,13 +270,15 @@
             color: white;
         }
 
+        /* Divider */
+
         .divider {
             display: flex;
             align-items: center;
             gap: 12px;
             color: #9292a5;
             font-size: 12px;
-            margin: 20px 0;
+            margin: 15px 0;
         }
 
         .divider::before,
@@ -277,9 +289,11 @@
             background: #e6e6ed;
         }
 
+        /* GitHub Button */
+
         .btn-github {
             width: 100%;
-            padding: 11px;
+            padding: 9px;
             background: white;
             border: 1px solid #e3e3eb;
             border-radius: 6px;
@@ -291,18 +305,23 @@
             background: #f7f6fc;
         }
 
+        /* Sign Up */
+
         .signup-text {
             text-align: center;
             font-size: 12px;
             color: #77788e;
-            margin-top: 23px;
+            margin-top: 16px;
+            margin-bottom: 0;
         }
 
         .alert {
             font-size: 13px;
+            padding: 9px 12px;
+            margin-bottom: 12px;
         }
 
-        /* Keyboard accessibility */
+        /* Keyboard Accessibility */
 
         .form-control:focus-visible,
         .btn-signin:focus-visible,
@@ -313,15 +332,17 @@
             outline-offset: 3px;
         }
 
-        /* Responsive design */
+        /* Responsive Design */
 
         @media (max-width: 768px) {
+
             body {
                 padding: 15px;
             }
 
             .login-container {
                 flex-direction: column;
+                min-height: auto;
             }
 
             .brand-panel,
@@ -330,11 +351,11 @@
             }
 
             .brand-panel {
-                padding: 35px 25px;
+                padding: 25px;
             }
 
             .brand-logo {
-                margin-bottom: 25px;
+                margin-bottom: 18px;
             }
 
             .brand-heading {
@@ -342,13 +363,43 @@
             }
 
             .illustration {
-                height: 200px;
+                height: 180px;
             }
 
             .form-panel {
-                padding: 35px 25px;
+                padding: 25px;
             }
         }
+
+        @media (max-width: 400px) {
+
+            .brand-heading {
+                font-size: 22px;
+            }
+
+            .laptop {
+                width: 175px;
+                height: 120px;
+            }
+
+            .laptop::after {
+                width: 195px;
+            }
+
+            .plant {
+                font-size: 35px;
+                left: 8px;
+            }
+
+            .github-icon {
+                right: 8px;
+            }
+
+            .floating-card {
+                left: 35px;
+            }
+        }
+
     </style>
 </head>
 
@@ -357,6 +408,7 @@
 <div class="login-container">
 
     <!-- LEFT PANEL -->
+
     <div class="brand-panel">
 
         <div class="brand-logo">
@@ -391,9 +443,11 @@
             </div>
 
         </div>
+
     </div>
 
     <!-- RIGHT PANEL -->
+
     <div class="form-panel">
 
         <div class="login-form-container">
@@ -405,6 +459,7 @@
             </p>
 
             <!-- Session Expired -->
+
             <c:if test="${sessionExpired}">
                 <div class="alert alert-warning" role="alert">
                     Your session has expired. Please login again.
@@ -412,6 +467,7 @@
             </c:if>
 
             <!-- Account Locked -->
+
             <c:if test="${accountLocked}">
                 <div class="alert alert-danger" role="alert">
                     Your account is locked.
@@ -420,6 +476,7 @@
             </c:if>
 
             <!-- Error Message -->
+
             <c:if test="${not empty errorMessage}">
                 <div class="alert alert-danger" role="alert">
                     <c:out value="${errorMessage}" />
@@ -427,10 +484,12 @@
             </c:if>
 
             <!-- LOGIN FORM -->
+
             <form method="post"
                   action="${pageContext.request.contextPath}/login">
 
                 <!-- CSRF Token -->
+
                 <c:if test="${not empty _csrf}">
                     <input type="hidden"
                            name="${_csrf.parameterName}"
@@ -438,11 +497,13 @@
                 </c:if>
 
                 <!-- Email -->
+
                 <label for="email" class="form-label">
                     Email Address
                 </label>
 
                 <div class="input-group">
+
                     <span class="input-group-text" aria-hidden="true">
                         &#9993;
                     </span>
@@ -454,14 +515,17 @@
                            placeholder="Email address"
                            autocomplete="username"
                            required>
+
                 </div>
 
                 <!-- Password -->
+
                 <label for="password" class="form-label">
                     Password
                 </label>
 
                 <div class="input-group">
+
                     <span class="input-group-text" aria-hidden="true">
                         &#128274;
                     </span>
@@ -473,9 +537,11 @@
                            placeholder="Password"
                            autocomplete="current-password"
                            required>
+
                 </div>
 
                 <!-- Remember Me and Forgot Password -->
+
                 <div class="form-options">
 
                     <label>
@@ -490,20 +556,25 @@
                 </div>
 
                 <!-- Sign In -->
+
                 <button type="submit" class="btn btn-signin">
                     Sign In
                 </button>
 
             </form>
 
+            <!-- OR Divider -->
+
             <div class="divider">OR</div>
 
             <!-- GitHub Button -->
+
             <button type="button" class="btn btn-github">
                 Continue with GitHub
             </button>
 
             <!-- Sign Up -->
+
             <p class="signup-text">
                 Don't have an account?
 
@@ -514,6 +585,7 @@
             </p>
 
         </div>
+
     </div>
 
 </div>
