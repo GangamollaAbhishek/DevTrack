@@ -1,178 +1,27 @@
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+
 <%@ include file="/WEB-INF/views/common/taglibs.jsp" %>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>DevTrack - Login</title>
 
     <!-- Local Bootstrap CSS -->
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/vendor/bootstrap/css/bootstrap.min.css">
 
+    <!-- Shared Authentication CSS -->
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/auth-common.css">
+
+    <!-- Login-specific CSS -->
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: #f4f3fb;
-            font-family: Arial, sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 25px;
-        }
-
-        .login-container {
-            width: 100%;
-            max-width: 1100px;
-            min-height: 620px;
-            display: flex;
-            background: #fff;
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: 0 12px 40px rgba(40, 30, 90, 0.12);
-        }
-
-        /* Left branding panel */
-
-        .brand-panel {
-            width: 50%;
-            padding: 55px 45px;
-            background: linear-gradient(145deg, #f5f2ff, #e9e4ff);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .brand-logo {
-            font-size: 25px;
-            font-weight: 800;
-            color: #171a43;
-            margin-bottom: 45px;
-        }
-
-        .brand-icon {
-            color: #7048e8;
-            margin-right: 8px;
-            font-size: 29px;
-        }
-
-        .brand-heading {
-            font-size: 30px;
-            font-weight: 800;
-            color: #171a43;
-            line-height: 1.4;
-            margin-bottom: 12px;
-        }
-
-        .brand-heading span {
-            color: #7048e8;
-        }
-
-        .brand-description {
-            color: #62647e;
-            font-size: 15px;
-            line-height: 1.6;
-            max-width: 340px;
-        }
-
-        /* Illustration */
-
-        .illustration {
-            height: 245px;
-            margin-top: 25px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            background: #e5dfff;
-            border-radius: 100px 100px 65px 65px;
-        }
-
-        .laptop {
-            width: 235px;
-            height: 145px;
-            background: #35266f;
-            border: 7px solid #51408f;
-            border-radius: 12px;
-            box-shadow: 0 10px 18px rgba(50, 30, 100, 0.2);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        .laptop-icon {
-            color: #d9d0ff;
-            font-size: 48px;
-            font-weight: bold;
-        }
-
-        .laptop::after {
-            content: "";
-            position: absolute;
-            bottom: -19px;
-            left: -18px;
-            width: 255px;
-            height: 12px;
-            background: #8b7ac7;
-            border-radius: 4px 4px 12px 12px;
-        }
-
-        .plant {
-            position: absolute;
-            bottom: 38px;
-            left: 25px;
-            color: #6550bc;
-            font-size: 55px;
-        }
-
-        .github-icon {
-            position: absolute;
-            right: 25px;
-            top: 75px;
-            background: white;
-            color: #171a43;
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: bold;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-        }
-
-        .floating-card {
-            position: absolute;
-            top: 12px;
-            left: 85px;
-            background: white;
-            color: #7048e8;
-            padding: 13px 17px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(70, 50, 120, 0.12);
-        }
-
-        /* Right login panel */
-
-        .form-panel {
-            width: 50%;
-            padding: 45px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #fff;
-        }
-
         .login-form-container {
             width: 100%;
             max-width: 390px;
@@ -188,40 +37,7 @@
         .login-subtitle {
             color: #77788e;
             font-size: 14px;
-            margin-bottom: 28px;
-        }
-
-        .form-label {
-            font-weight: 600;
-            font-size: 13px;
-            color: #353650;
-        }
-
-        .input-group {
             margin-bottom: 20px;
-        }
-
-        .input-group-text {
-            background: #fff;
-            color: #77788e;
-            border-right: none;
-            min-width: 42px;
-            justify-content: center;
-        }
-
-        .form-control {
-            border-left: none;
-            padding: 12px;
-            font-size: 13px;
-        }
-
-        .form-control:focus {
-            box-shadow: none;
-            border-color: #7048e8;
-        }
-
-        .input-group:focus-within .input-group-text {
-            border-color: #7048e8;
         }
 
         .form-options {
@@ -229,7 +45,11 @@
             justify-content: space-between;
             align-items: center;
             font-size: 12px;
-            margin-bottom: 23px;
+            margin-bottom: 17px;
+        }
+
+        .form-options label {
+            margin-bottom: 0;
         }
 
         .forgot-link,
@@ -246,7 +66,7 @@
 
         .btn-signin {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             border: none;
             border-radius: 6px;
             color: white;
@@ -260,26 +80,9 @@
             color: white;
         }
 
-        .divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #9292a5;
-            font-size: 12px;
-            margin: 20px 0;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: #e6e6ed;
-        }
-
         .btn-github {
             width: 100%;
-            padding: 11px;
+            padding: 9px;
             background: white;
             border: 1px solid #e3e3eb;
             border-radius: 6px;
@@ -295,66 +98,28 @@
             text-align: center;
             font-size: 12px;
             color: #77788e;
-            margin-top: 23px;
+            margin-top: 16px;
+            margin-bottom: 0;
         }
-
-        .alert {
-            font-size: 13px;
-        }
-
-        /* Keyboard accessibility */
-
-        .form-control:focus-visible,
-        .btn-signin:focus-visible,
-        .btn-github:focus-visible,
-        .forgot-link:focus-visible,
-        .signup-link:focus-visible {
-            outline: 3px solid rgba(112, 72, 232, 0.45);
-            outline-offset: 3px;
-        }
-
-        /* Responsive design */
 
         @media (max-width: 768px) {
-            body {
-                padding: 15px;
-            }
-
-            .login-container {
-                flex-direction: column;
-            }
-
-            .brand-panel,
-            .form-panel {
-                width: 100%;
-            }
-
-            .brand-panel {
-                padding: 35px 25px;
-            }
-
-            .brand-logo {
-                margin-bottom: 25px;
-            }
-
-            .brand-heading {
+            .login-title {
                 font-size: 25px;
             }
+        }
 
-            .illustration {
-                height: 200px;
-            }
-
-            .form-panel {
-                padding: 35px 25px;
+        @media (max-width: 400px) {
+            .login-title {
+                font-size: 22px;
             }
         }
     </style>
+
 </head>
 
 <body>
 
-<div class="login-container">
+<div class="login-container auth-container">
 
     <!-- LEFT PANEL -->
     <div class="brand-panel">
@@ -391,6 +156,7 @@
             </div>
 
         </div>
+
     </div>
 
     <!-- RIGHT PANEL -->
@@ -443,6 +209,7 @@
                 </label>
 
                 <div class="input-group">
+
                     <span class="input-group-text" aria-hidden="true">
                         &#9993;
                     </span>
@@ -454,6 +221,7 @@
                            placeholder="Email address"
                            autocomplete="username"
                            required>
+
                 </div>
 
                 <!-- Password -->
@@ -462,6 +230,7 @@
                 </label>
 
                 <div class="input-group">
+
                     <span class="input-group-text" aria-hidden="true">
                         &#128274;
                     </span>
@@ -473,6 +242,7 @@
                            placeholder="Password"
                            autocomplete="current-password"
                            required>
+
                 </div>
 
                 <!-- Remember Me and Forgot Password -->
@@ -496,6 +266,7 @@
 
             </form>
 
+            <!-- OR Divider -->
             <div class="divider">OR</div>
 
             <!-- GitHub Button -->
@@ -514,6 +285,7 @@
             </p>
 
         </div>
+
     </div>
 
 </div>

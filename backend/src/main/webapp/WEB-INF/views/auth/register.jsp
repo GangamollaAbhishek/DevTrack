@@ -1,5 +1,6 @@
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+
 <%@ include file="/WEB-INF/views/common/taglibs.jsp" %>
 
 <!DOCTYPE html>
@@ -8,74 +9,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>DevTrack - Register</title>
 
+    <!-- Local Bootstrap CSS -->
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/vendor/bootstrap/css/bootstrap.min.css">
 
+    <!-- Shared Authentication CSS -->
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/auth-common.css">
+
+    <!-- Register-specific CSS -->
     <style>
-        :root {
-            --primary: #1E3A5F;
-            --secondary: #0F9D8A;
-            --background: #F4F6F9;
-        }
-
-        body {
-            background-color: var(--background);
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-        }
-
-        .register-wrapper {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
-        }
-
-        .register-card {
+        .register-form-container {
             width: 100%;
-            max-width: 460px;
-            border: none;
-            border-radius: 14px;
+            max-width: 390px;
         }
 
-        .brand {
-            color: var(--primary);
-            font-weight: 700;
+        .register-title {
+            color: #171a43;
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 5px;
         }
 
-        .brand-accent {
-            color: var(--secondary);
+        .register-subtitle {
+            color: #77788e;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Preserve registration page heading appearance */
+        .register-container .brand-heading {
+            font-size: 30px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .register-container .brand-description {
+            font-size: 15px;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .password-help {
+            display: block;
+            color: #88889a;
+            font-size: 11px;
+            margin-top: -8px;
+            margin-bottom: 15px;
         }
 
         .btn-register {
-            background-color: var(--primary);
-            color: white;
+            width: 100%;
+            padding: 10px;
             border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            background: linear-gradient(90deg, #7048e8, #6540d5);
         }
 
         .btn-register:hover {
-            background-color: var(--secondary);
+            background: #5632bd;
             color: white;
         }
 
-        .form-control:focus {
-            border-color: var(--secondary);
-            box-shadow: 0 0 0 0.2rem rgba(15, 157, 138, 0.15);
-        }
-
-        /* Keyboard accessibility */
-        .form-control:focus-visible,
-        .btn-register:focus-visible,
-        .login-link:focus-visible {
-            outline: 3px solid rgba(15, 157, 138, 0.5);
-            outline-offset: 3px;
+        .login-text {
+            text-align: center;
+            font-size: 12px;
+            color: #77788e;
+            margin-top: 16px;
+            margin-bottom: 0;
         }
 
         .login-link {
-            color: var(--secondary);
+            color: #7048e8;
             text-decoration: none;
             font-weight: 600;
         }
@@ -84,32 +97,84 @@
             text-decoration: underline;
         }
 
-        .alert {
-            font-size: 14px;
+        @media (max-width: 768px) {
+            .register-title {
+                font-size: 25px;
+            }
+
+            .register-container .brand-heading {
+                font-size: 25px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .register-title {
+                font-size: 22px;
+            }
+
+            .register-container .brand-heading {
+                font-size: 22px;
+            }
         }
     </style>
+
 </head>
 
 <body>
 
-<div class="register-wrapper">
+<div class="register-container auth-container">
 
-    <div class="card register-card shadow">
+    <!-- LEFT BRANDING PANEL -->
+    <div class="brand-panel">
 
-        <div class="card-body p-4 p-md-5">
+        <div class="brand-logo">
+            <span class="brand-icon">&lt;/&gt;</span>DevTrack
+        </div>
 
-            <!-- Header -->
-            <div class="text-center mb-4">
+        <h1 class="brand-heading">
+            Build. <span>Collaborate.</span> Grow.
+        </h1>
 
-                <h2 class="brand">
-                    Dev<span class="brand-accent">Track</span>
-                </h2>
+        <p class="brand-description">
+            Create your DevTrack account and get started
+            with your team today.
+        </p>
 
-                <p class="text-muted mb-0">
-                    Create your DevTrack account
-                </p>
+        <!-- Developer Illustration -->
+        <div class="illustration">
 
+            <div class="floating-card">
+                &#9745; &nbsp; &#10003; &nbsp; &#10003;
             </div>
+
+            <div class="plant">
+                &#127793;
+            </div>
+
+            <div class="laptop">
+                <span class="laptop-icon">&lt;/&gt;</span>
+            </div>
+
+            <div class="github-icon">
+                GitHub
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT REGISTRATION PANEL -->
+    <div class="form-panel">
+
+        <div class="register-form-container">
+
+            <h2 class="register-title">
+                Create an Account
+            </h2>
+
+            <p class="register-subtitle">
+                Join DevTrack and streamline your development workflow.
+            </p>
 
             <!-- Error Message -->
             <c:if test="${not empty errorMessage}">
@@ -130,11 +195,15 @@
                 </c:if>
 
                 <!-- Full Name -->
-                <div class="mb-3">
+                <label for="fullName" class="form-label">
+                    Full Name <span class="required">*</span>
+                </label>
 
-                    <label for="fullName" class="form-label">
-                        Full Name
-                    </label>
+                <div class="input-group">
+
+                    <span class="input-group-text" aria-hidden="true">
+                        &#128100;
+                    </span>
 
                     <input type="text"
                            class="form-control"
@@ -150,17 +219,21 @@
                 </div>
 
                 <!-- Email -->
-                <div class="mb-3">
+                <label for="email" class="form-label">
+                    Email Address <span class="required">*</span>
+                </label>
 
-                    <label for="email" class="form-label">
-                        Email Address
-                    </label>
+                <div class="input-group">
+
+                    <span class="input-group-text" aria-hidden="true">
+                        &#9993;
+                    </span>
 
                     <input type="email"
                            class="form-control"
                            id="email"
                            name="email"
-                           placeholder="Enter your email"
+                           placeholder="Enter your email address"
                            value="<c:out value='${registerRequest.email}'/>"
                            maxlength="180"
                            autocomplete="email"
@@ -170,11 +243,15 @@
                 </div>
 
                 <!-- Password -->
-                <div class="mb-3">
+                <label for="password" class="form-label">
+                    Password <span class="required">*</span>
+                </label>
 
-                    <label for="password" class="form-label">
-                        Password
-                    </label>
+                <div class="input-group">
+
+                    <span class="input-group-text" aria-hidden="true">
+                        &#128274;
+                    </span>
 
                     <input type="password"
                            class="form-control"
@@ -187,36 +264,38 @@
                            aria-required="true"
                            required>
 
-                    <small class="text-muted">
-                        Password must contain at least 8 characters.
-                    </small>
-
                 </div>
 
-                <!-- Register Button -->
-                <button type="submit"
-                        class="btn btn-register w-100 py-2">
+                <small class="password-help">
+                    Password must contain at least 8 characters.
+                </small>
+
+                <!-- Create Account Button -->
+                <button type="submit" class="btn btn-register">
                     Create Account
                 </button>
 
             </form>
 
-            <!-- Login Link -->
-            <div class="text-center mt-4">
+            <!-- Divider -->
+            <div class="divider">
+                OR
+            </div>
 
-                <span class="text-muted">
-                    Already have an account?
-                </span>
+            <!-- Login Link -->
+            <p class="login-text">
+                Already have an account?
 
                 <a href="${pageContext.request.contextPath}/login"
                    class="login-link">
-                    Login
+                    Sign In
                 </a>
-
-            </div>
+            </p>
 
         </div>
+
     </div>
+
 </div>
 
 </body>
