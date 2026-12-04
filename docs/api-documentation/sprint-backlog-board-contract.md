@@ -1,6 +1,6 @@
 # Sprint, Backlog & Kanban Board Module Contract
 
-This document defines the shared public contract for the **Sprint, Backlog, and Kanban Board** modules (`com.devtrack.sprint.api`, `com.devtrack.board.api`), the AJAX `/api/v1` endpoints, and the agreed MVC page routes and view models with **T3-M2**.
+This document defines the shared public contract for the **Sprint, Backlog, and Kanban Board** modules (`com.devtrack.sprint.api`, `com.devtrack.backlog.api`, `com.devtrack.board.api`), the AJAX `/api/v1` endpoints, and the agreed MVC page routes and view models with **T3-M2**.
 
 ---
 
@@ -16,9 +16,14 @@ Other modules (Team 1 and Team 2) and web/REST controllers must depend **only** 
 | `SprintDto` | Record | Read-only sprint projection (`id`, `projectId`, `name`, `goal`, `status`, `startDate`, `endDate`) |
 | `SprintFormDto` | Record | Validated create/update payload (`name` 3–60 chars, optional `goal` ≤ 300 chars, `startDate`, `endDate`) |
 | `SprintSummaryDto` | Record | Sprint counts (`sprintId`, `totalIssues`, `completedIssues`, `totalStoryPoints`, `completedStoryPoints`) |
+| `SprintService` | Interface | `findById`, `findByProject`, `findActiveByProject`, `create`, `update`, `start`, `complete`, `summary` |
+
+### `com.devtrack.backlog.api`
+
+| Type | Kind | Purpose |
+|---|---|---|
 | `BacklogItemDto` | Record | Ordered backlog entry (`id`, `projectId`, `issueId`, `position`, `issue` as `IssueDto`) |
 | `BacklogOrderRequest` | Record | Validated reorder payload (`projectId`, `issueIds`) |
-| `SprintService` | Interface | `findById`, `findByProject`, `findActiveByProject`, `create`, `update`, `start`, `complete`, `summary` |
 | `BacklogService` | Interface | `list(projectId)`, `reorder(BacklogOrderRequest)`, `addToSprint(sprintId, issueId)`, `removeFromSprint(sprintId, issueId)` |
 
 ### `com.devtrack.board.api`

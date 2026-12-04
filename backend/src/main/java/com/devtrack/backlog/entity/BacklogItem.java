@@ -1,4 +1,4 @@
-package com.devtrack.sprint.entity;
+package com.devtrack.backlog.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -1,10 +1,10 @@
-package com.devtrack.sprint.service;
+package com.devtrack.backlog.service;
 
+import com.devtrack.backlog.api.BacklogItemDto;
+import com.devtrack.backlog.api.BacklogOrderRequest;
+import com.devtrack.backlog.api.BacklogService;
 import com.devtrack.issue.api.IssueDto;
 import com.devtrack.issue.api.IssueStatus;
-import com.devtrack.sprint.api.BacklogItemDto;
-import com.devtrack.sprint.api.BacklogOrderRequest;
-import com.devtrack.sprint.api.BacklogService;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 

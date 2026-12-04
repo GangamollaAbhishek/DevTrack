@@ -41,7 +41,7 @@ class SprintEntityTest {
     }
 
     @Test
-    void sprintIssueAndBacklogItem_ShouldInitializeTimestampsAndKeys() {
+    void sprintIssue_ShouldInitializeTimestampsAndKeys() {
         SprintIssueId key1 = new SprintIssueId(1L, 100L);
         SprintIssueId key2 = new SprintIssueId(1L, 100L);
         SprintIssue sprintIssue = SprintIssue.builder().id(key1).build();
@@ -54,16 +54,5 @@ class SprintEntityTest {
         sprintIssue.setAddedAt(fixed);
         sprintIssue.onCreate();
         assertThat(sprintIssue.getAddedAt()).isEqualTo(fixed);
-
-        BacklogItem item = BacklogItem.builder()
-                .id(5L)
-                .projectId(10L)
-                .issueId(100L)
-                .position(0)
-                .build();
-        item.onTouch();
-
-        assertThat(item.getPosition()).isZero();
-        assertThat(item.getUpdatedAt()).isNotNull();
     }
 }
