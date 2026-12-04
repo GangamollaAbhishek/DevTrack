@@ -16,5 +16,15 @@ public class HomeController {
         model.addAttribute("statusMessage", "DevTrack Backend is Running Successfully!");
         return "index";
     }
+    
+    @GetMapping("/login")
+    public String login() {
+        return "auth/login";
+    }
+    
+    @GetMapping("/register")
+    public String register() {
+        return "auth/register";
+    }
 }
 

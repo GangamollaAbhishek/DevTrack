@@ -7,132 +7,515 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>DevTrack - Login</title>
 
+    <!-- Local Bootstrap CSS -->
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/vendor/bootstrap/css/bootstrap.min.css">
 
     <style>
-        :root {
-            --primary: #1E3A5F;
-            --secondary: #0F9D8A;
-            --background: #F4F6F9;
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            background-color: var(--background);
+            margin: 0;
+            min-height: 100vh;
+            background: #f4f3fb;
             font-family: Arial, sans-serif;
-            min-height: 100vh;
-        }
-
-        .login-wrapper {
-            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px 16px;
+            padding: 25px;
         }
 
-        .login-card {
+        .login-container {
             width: 100%;
-            max-width: 430px;
-            border: none;
-            border-radius: 14px;
+            max-width: 1100px;
+            min-height: 620px;
+            display: flex;
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(40, 30, 90, 0.12);
         }
 
-        .brand {
-            color: var(--primary);
-            font-weight: 700;
+        /* Left branding panel */
+
+        .brand-panel {
+            width: 50%;
+            padding: 55px 45px;
+            background: linear-gradient(145deg, #f5f2ff, #e9e4ff);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
-        .brand-accent {
-            color: var(--secondary);
+        .brand-logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #171a43;
+            margin-bottom: 45px;
         }
 
-        .btn-login {
-            background-color: var(--primary);
-            color: white;
-            border: none;
+        .brand-icon {
+            color: #7048e8;
+            margin-right: 8px;
+            font-size: 29px;
         }
 
-        .btn-login:hover {
-            background-color: var(--secondary);
-            color: white;
+        .brand-heading {
+            font-size: 30px;
+            font-weight: 800;
+            color: #171a43;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .brand-heading span {
+            color: #7048e8;
+        }
+
+        .brand-description {
+            color: #62647e;
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 340px;
+        }
+
+        /* Illustration */
+
+        .illustration {
+            height: 245px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: #e5dfff;
+            border-radius: 100px 100px 65px 65px;
+        }
+
+        .laptop {
+            width: 235px;
+            height: 145px;
+            background: #35266f;
+            border: 7px solid #51408f;
+            border-radius: 12px;
+            box-shadow: 0 10px 18px rgba(50, 30, 100, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .laptop-icon {
+            color: #d9d0ff;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .laptop::after {
+            content: "";
+            position: absolute;
+            bottom: -19px;
+            left: -18px;
+            width: 255px;
+            height: 12px;
+            background: #8b7ac7;
+            border-radius: 4px 4px 12px 12px;
+        }
+
+        .plant {
+            position: absolute;
+            bottom: 38px;
+            left: 25px;
+            color: #6550bc;
+            font-size: 55px;
+        }
+
+        .github-icon {
+            position: absolute;
+            right: 25px;
+            top: 75px;
+            background: white;
+            color: #171a43;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .floating-card {
+            position: absolute;
+            top: 12px;
+            left: 85px;
+            background: white;
+            color: #7048e8;
+            padding: 13px 17px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(70, 50, 120, 0.12);
+        }
+
+        /* Right login panel */
+
+        .form-panel {
+            width: 50%;
+            padding: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .login-form-container {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .login-title {
+            color: #171a43;
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .login-subtitle {
+            color: #77788e;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 13px;
+            color: #353650;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group-text {
+            background: #fff;
+            color: #77788e;
+            border-right: none;
+            min-width: 42px;
+            justify-content: center;
+        }
+
+        .form-control {
+            border-left: none;
+            padding: 12px;
+            font-size: 13px;
         }
 
         .form-control:focus {
-            border-color: var(--secondary);
-            box-shadow: 0 0 0 0.2rem rgba(15, 157, 138, 0.15);
+            box-shadow: none;
+            border-color: #7048e8;
         }
 
-        .register-link {
-            color: var(--secondary);
+        .input-group:focus-within .input-group-text {
+            border-color: #7048e8;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 23px;
+        }
+
+        .forgot-link,
+        .signup-link {
+            color: #7048e8;
             text-decoration: none;
             font-weight: 600;
         }
 
-        .register-link:hover {
+        .forgot-link:hover,
+        .signup-link:hover {
             text-decoration: underline;
+        }
+
+        .btn-signin {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            background: linear-gradient(90deg, #7048e8, #6540d5);
+        }
+
+        .btn-signin:hover {
+            background: #5632bd;
+            color: white;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #9292a5;
+            font-size: 12px;
+            margin: 20px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e6e6ed;
+        }
+
+        .btn-github {
+            width: 100%;
+            padding: 11px;
+            background: white;
+            border: 1px solid #e3e3eb;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #292941;
+        }
+
+        .btn-github:hover {
+            background: #f7f6fc;
+        }
+
+        .signup-text {
+            text-align: center;
+            font-size: 12px;
+            color: #77788e;
+            margin-top: 23px;
+        }
+
+        .alert {
+            font-size: 13px;
+        }
+
+        /* Keyboard accessibility */
+
+        .form-control:focus-visible,
+        .btn-signin:focus-visible,
+        .btn-github:focus-visible,
+        .forgot-link:focus-visible,
+        .signup-link:focus-visible {
+            outline: 3px solid rgba(112, 72, 232, 0.45);
+            outline-offset: 3px;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-container {
+                flex-direction: column;
+            }
+
+            .brand-panel,
+            .form-panel {
+                width: 100%;
+            }
+
+            .brand-panel {
+                padding: 35px 25px;
+            }
+
+            .brand-logo {
+                margin-bottom: 25px;
+            }
+
+            .brand-heading {
+                font-size: 25px;
+            }
+
+            .illustration {
+                height: 200px;
+            }
+
+            .form-panel {
+                padding: 35px 25px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="login-wrapper">
-    <div class="card login-card shadow">
+<div class="login-container">
 
-        <div class="card-body p-4 p-md-5">
+    <!-- LEFT PANEL -->
+    <div class="brand-panel">
 
-            <div class="text-center mb-4">
-                <h2 class="brand">Dev<span class="brand-accent">Track</span></h2>
-                <p class="text-muted mb-0">Welcome back! Please login to continue.</p>
+        <div class="brand-logo">
+            <span class="brand-icon">&lt;/&gt;</span>DevTrack
+        </div>
+
+        <h1 class="brand-heading">
+            Track. <span>Manage.</span> Deliver.
+        </h1>
+
+        <p class="brand-description">
+            Keep your development workflow organized
+            and your team aligned.
+        </p>
+
+        <div class="illustration">
+
+            <div class="floating-card">
+                &#9745; &nbsp; &#10003; &nbsp; &#10003;
             </div>
 
+            <div class="plant">
+                &#127793;
+            </div>
+
+            <div class="laptop">
+                <span class="laptop-icon">&lt;/&gt;</span>
+            </div>
+
+            <div class="github-icon">
+                GitHub
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="form-panel">
+
+        <div class="login-form-container">
+
+            <h2 class="login-title">Welcome Back</h2>
+
+            <p class="login-subtitle">
+                Sign in to your DevTrack account
+            </p>
+
+            <!-- Session Expired -->
+            <c:if test="${sessionExpired}">
+                <div class="alert alert-warning" role="alert">
+                    Your session has expired. Please login again.
+                </div>
+            </c:if>
+
+            <!-- Account Locked -->
+            <c:if test="${accountLocked}">
+                <div class="alert alert-danger" role="alert">
+                    Your account is locked.
+                    Please contact the administrator.
+                </div>
+            </c:if>
+
+            <!-- Error Message -->
             <c:if test="${not empty errorMessage}">
                 <div class="alert alert-danger" role="alert">
                     <c:out value="${errorMessage}" />
                 </div>
             </c:if>
 
-            <form method="post" action="${pageContext.request.contextPath}/login">
+            <!-- LOGIN FORM -->
+            <form method="post"
+                  action="${pageContext.request.contextPath}/login">
 
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email Address</label>
+                <!-- CSRF Token -->
+                <c:if test="${not empty _csrf}">
+                    <input type="hidden"
+                           name="${_csrf.parameterName}"
+                           value="${_csrf.token}" />
+                </c:if>
+
+                <!-- Email -->
+                <label for="email" class="form-label">
+                    Email Address
+                </label>
+
+                <div class="input-group">
+                    <span class="input-group-text" aria-hidden="true">
+                        &#9993;
+                    </span>
+
                     <input type="email"
                            class="form-control"
                            id="email"
                            name="email"
-                           placeholder="Enter your email"
-                           value="<c:out value='${loginRequest.email}'/>"
+                           placeholder="Email address"
+                           autocomplete="username"
                            required>
                 </div>
 
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
+                <!-- Password -->
+                <label for="password" class="form-label">
+                    Password
+                </label>
+
+                <div class="input-group">
+                    <span class="input-group-text" aria-hidden="true">
+                        &#128274;
+                    </span>
+
                     <input type="password"
                            class="form-control"
                            id="password"
                            name="password"
-                           placeholder="Enter your password"
+                           placeholder="Password"
+                           autocomplete="current-password"
                            required>
                 </div>
 
-                <button type="submit" class="btn btn-login w-100 py-2">
-                    Login
+                <!-- Remember Me and Forgot Password -->
+                <div class="form-options">
+
+                    <label>
+                        <input type="checkbox" name="remember-me">
+                        Remember me
+                    </label>
+
+                    <a href="#" class="forgot-link">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <!-- Sign In -->
+                <button type="submit" class="btn btn-signin">
+                    Sign In
                 </button>
 
             </form>
 
-            <div class="text-center mt-4">
-                <span class="text-muted">Don't have an account?</span>
+            <div class="divider">OR</div>
+
+            <!-- GitHub Button -->
+            <button type="button" class="btn btn-github">
+                Continue with GitHub
+            </button>
+
+            <!-- Sign Up -->
+            <p class="signup-text">
+                Don't have an account?
+
                 <a href="${pageContext.request.contextPath}/register"
-                   class="register-link">Register</a>
-            </div>
+                   class="signup-link">
+                    Sign up
+                </a>
+            </p>
 
         </div>
     </div>
+
 </div>
 
 </body>

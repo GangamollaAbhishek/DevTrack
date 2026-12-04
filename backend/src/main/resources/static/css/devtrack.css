@@ -1,0 +1,27 @@
+/* DevTrack custom styles. Loaded after Bootstrap and layout.css. See docs/ui-rules.md. */
+:root {
+  --dt-primary: #1d4ed8;
+  --dt-primary-hover: #1e40af;
+  --dt-page-bg: #f8f9fa;
+  --dt-muted: #555e68;
+}
+
+body { background-color: var(--dt-page-bg); }
+.dt-muted { color: var(--dt-muted); }
+.dt-form { max-width: 40rem; }
+
+.dt-btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--dt-primary);
+  --bs-btn-border-color: var(--dt-primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--dt-primary-hover);
+  --bs-btn-hover-border-color: var(--dt-primary-hover);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--dt-primary-hover);
+  --bs-btn-active-border-color: var(--dt-primary-hover);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--dt-primary);
+  --bs-btn-disabled-border-color: var(--dt-primary);
+  --bs-btn-focus-shadow-rgb: 29, 78, 216;
+}
