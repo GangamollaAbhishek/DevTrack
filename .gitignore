@@ -29,6 +29,9 @@ application-*.properties
 application-mock.properties
 application-local.properties
 
+# Allow main Spring Boot configuration
+!backend/src/main/resources/application.properties
+
 # IntelliJ IDEA
 .idea/
 *.iws
